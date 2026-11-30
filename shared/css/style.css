@@ -1,83 +1,71 @@
-/* * {
-  outline: 1px solid red;
-} */
+@layer base, seasonbase, season;
+
+@import url("seasons/seasonsbase.css") layer(seasonbase);
+@import url("seasons/winter.css") layer(season);
 
 @import "fonts.css";
 @import "ads.css";
 
-/* html, body {
-    /* overscroll-behavior: none; 
-} */
+@layer base {
+    :root {
+        --background: linear-gradient(rgb(255, 255, 255), rgb(255, 174, 107));
+    }
 
-html {
-    filter: hue-rotate(-20deg); */ /* its not spring anymore. */
-    margin: 0;
-    padding: 0;
-}
-html::before {
-    content: "";
+    html {
+        margin: 0;
+        padding: 0;
+    }
+    html::before {
+        content: "";
 
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100lvh;
-    background-image: linear-gradient(rgb(255, 255, 255), rgb(108, 189, 255));
-    z-index: -1;
-}
+        position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100lvh;
 
-body {
-    /* background: linear-gradient(to bottom,  rgba(255,174,107,1) 0%,rgba(255,174,107,1) 49%,rgba(255,174,107,1) 51%,rgba(0,0,0,1) 51%,rgba(0,0,0,1) 100%); */
-    background-color: #ffae6b;
+        background-image: var(--background);
+        z-index: -1;
+    }
 
-    margin: 0;
-    padding: 0;
-    /* background-attachment: scroll; */
-    height: 100%;
-    justify-items: center;
+    body {
+        background-color: #ffae6b;
 
-    /* text options here! */
-    text-align: center;
-    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.555);
-    color: rgb(255, 102, 0);
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        justify-items: center;
 
-    /* font settings here! */
-    font-family: "comic sans";
-    font-size: 20px;
+        /* text options here! */
+        text-align: center;
+        text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.555);
+        color: rgb(255, 102, 0);
 
-    margin: 0;
-    margin-bottom: 25%;
+        /* font settings here! */
+        font-family: "comic sans";
+        font-size: 20px;
 
-    /* cursor: url('img/cursor.gif'), auto; */
-}
-.overlay {
-    position:fixed;
-    left:0px;
-    right:0px;
-    top:0px;
-    bottom:0px;
-    width: 100%;
-    filter: opacity(10%);
+        margin: 0;
+        margin-bottom: 25%;
+    }
 
-    pointer-events: none;
-}
+    h1 {
+        /* text outline */
+        -webkit-text-stroke: 1px white;
+        font-weight: bolder; /* not sure this does anything? */
+    }
+    .subheader {
+        color: purple;
+    }
 
-h1 {
-    /* text outline */
-    -webkit-text-stroke: 1px white;
-    font-weight: bolder; /* not sure this does anything? */
-}
-.subheader {
-    color: purple;
-}
+    hr {
+        /* makes the horizontal line a bit shorter */
+        width: 60%;
+        color: black;
+    }
 
-hr {
-    /* makes the horizontal line a bit shorter */
-    width: 60%;
-    color: black;
-}
-
-body > p {
-    margin-left: 15vw;
-    margin-right: 15vw;
+    body > p {
+        margin-left: 15vw;
+        margin-right: 15vw;
+    }
 }
