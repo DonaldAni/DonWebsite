@@ -65,7 +65,7 @@ const birthdayEnd   = new Date(awesome.getFullYear(), 9, 14)
 
 function getSeason() { 
     // return "birthday"
-    return "summer"
+    // return "summer"
 
     // check birthday first since that overrides everything else
     if(curTime >= birthdayStart.getTime() && curTime <= birthdayEnd.getTime()) {
