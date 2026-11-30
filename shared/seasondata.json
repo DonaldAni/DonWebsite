@@ -1,0 +1,28 @@
+{
+    "CURRENT_SEASON": "winter",
+
+    "seasonEffects": {
+        "winter": {
+            "css": [ "winter.css" ],
+
+            "darcyImage": "Darcy-WaveNEW.gif",
+            "overlayImage": "snow.gif"
+
+        },
+        "spring": {
+            "css": [ "spring.css" ],
+            
+            "overlayImage": "petals.gif"
+        },
+
+        "birthday": {
+            "css": [ "birthday.css" ],
+
+            "darcyImage": "darcyfart.gif",
+            "overlayImage": "streamers.gif",
+
+            "timmyImage": "timmy happy.png",
+            "timmyTextOverride": "Dont worry about me now! Just go have fun with the birthday party!"
+        }
+    }
+}

@@ -1,7 +1,6 @@
 @layer base, seasonbase, season;
 
 @import url("seasons/seasonsbase.css") layer(seasonbase);
-@import url("seasons/winter.css") layer(season);
 
 @import "fonts.css";
 @import "ads.css";
