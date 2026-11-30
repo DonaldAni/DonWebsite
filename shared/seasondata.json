@@ -13,9 +13,15 @@
             "overlayImage": "petals.gif"
         },
         "summer": {
+            "css": [ "summer.css" ],
+
+            "overlayImage": "fire.gif"
 
         },
         "fall": {
+            "css": [ "fall.css" ],
+
+            "overlayImage": "leaves.gif"
 
         },
 

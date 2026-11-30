@@ -65,6 +65,8 @@ let canpick = [
     '<span style="color: rgb(219, 21, 21)">dont put alyanna in the secrets tab.</span>',
     'happy new year <span style="color: rgb(255, 227, 190)">2002!</span>',
     '<audio controls> <source src="/shared/img/topbar/sound/pollyanna.ogg" type="audio/ogg"></audio>',
+    'do you know the muffin man.',
+    'you should definetly <a href=https://donaldani.com>commission</a> me',
 
     // ones i added
     "fart mode: TRUE",
