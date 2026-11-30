@@ -30,6 +30,11 @@ fetch("/shared/seasondata.json")
             jingle = seasonEffects.jingleOverride
         }
 
+
+        if(document.getElementById("blanker")) {
+            document.getElementById("blanker").style.opacity = "0%"
+        }
+
         // <page-jingle src="sound/darcys-jingle.mp3" volume="0.3"></page-jingle>
         let pageJingle = document.createElement("page-jingle")
             pageJingle.setAttribute("src", `sound/${jingle}`)

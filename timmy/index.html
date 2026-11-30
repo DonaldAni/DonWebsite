@@ -2,47 +2,127 @@
 
 <html>
     <head>
-        <title>Message from Little Timmy</title>
-        <link rel="stylesheet" href="timmy.css">
+        <style>
+            :root {
+                background-color: black;
+                color: white;
+            }
+            @font-face {
+                font-family: 'pixel';
+                src: url("mother-3.woff2") format("woff2");
+            }
 
-        <link rel="preload" href="img/timmybreath.png" as="image">
-        <link rel="preload" href="sound/timmy breath.wav" as="audio">
+            #timmy {
+                display: inline;
 
-        <meta content="DONALDANI.org" property="og:title" />
-        <meta content="where fun... uh..." property="og:description" />
+                max-width: 30vw;
+                max-height: 30vh;
 
-        <meta property="og:type" content="article">
-        <meta content="https://donaldani.org/timmy" property="og:url" />
+                position: fixed;
+                    left: 50%;
+                    top: 50%;
 
-        <meta property="og:image" content="/timmy/img/embed.png">
-        <meta property="og:image:type" content="image/png">
-        <meta property="og:image:width" content="1015">
-        <meta property="og:image:height" content="694">
+                cursor: pointer;
 
-        <meta name="twitter:title" content="DONALDANI.org">
-        <meta name="twitter:description" content="where fun... uh...">
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:image:src" content="/timmy/img/embed.png">
-        <meta name="theme-color" content="#000000">
+                image-rendering: pixelated;
+
+                transform: translateX(0vw);
+                transition: transform 1s linear;
+            }
+            #timmytx {
+                display: inline;
+
+                width: 20%;
+                height: max-content;
+
+                position: fixed;
+                    right: 50%;
+                    bottom: 50%;
+
+                font-family: 'pixel';
+                font-size: 200%;
+            }
+
+            #darcy {
+                max-width: 45vw;
+                max-height: 45vh;
+
+                position: fixed;
+                    right: 0;
+                    top: 20%;
+
+                transform: translateX(100%);
+                transition: transform .15s ease-out;
+            }
+
+            #hide {
+                display: none;
+            }
+        </style>
     </head>
     <body>
-        <div class="mobilewarning" id="mobilewarning">
-            <p>
-                this website was not designed for mobile! you may browse on mobile, but it's recommended to browse on desktop!
+        <div id="hide">
+            <img src="img/default/timmytalk.gif" id="timmy">
+            <img src="img/default/darcyshout.gif?v=100000000" id="darcy">
+            <p id="timmytx">
+                hi my name is timmy lalalalalalalalalalal my job here is to say some stuff and wow okay you can click on me haha!
             </p>
         </div>
-        <div class="timmy">
-            <pre id="timmytx">
-                Hey, my name is Timmy, Tim for short if you will. 
-                Ive been unable to speak for basically my whole life, really its been hard for me. 
-                When the doctors took out my little voicebox and told me i wouldnt be able to sing my little heart out.. 
-                I was heartbroken.
-            
-                But then i heard that.. You could change that maybe?
-                You see me? Right there on your screen? If you click me i get my voice back so.. Maybe you could click me..? For lil ol Timtim?</pre>
-            <img src="img/timmies/timmyask.png" id="timmy">
-        </div>
 
-        <script src="timmy.js"></script>
+        <script>
+            let imgFolder = 'img/default'
+            
+            const TIMMY = document.getElementById("timmy")
+            const TIMMY_TX = document.getElementById("timmytx")
+            const DARCY = document.getElementById("darcy")
+
+            const HIDE = document.getElementById("hide")
+
+            TIMMY.src = `${imgFolder}/timmytalk.gif`
+
+            let slideOut = function() {
+                DARCY.style.transform = 'translateX(0%)'
+            }
+            let slideIn = function() {
+                DARCY.style.transform = 'translateX(100%)'
+            }
+
+            TIMMY.addEventListener("mouseenter", slideOut)
+            TIMMY.addEventListener("mouseleave", slideIn)
+
+            TIMMY.addEventListener("click", () => {
+                TIMMY_TX.remove()
+
+                TIMMY.removeEventListener("mouseenter", slideOut)
+                TIMMY.removeEventListener("mouseleave", slideIn)
+                
+                DARCY.src = `${imgFolder}/darcyshout.gif?v=${Date.now()}`
+                DARCY.style.display = "block"
+
+                TIMMY.style.cursor = "default"
+            
+                new Audio("sound/shout.wav").play()
+                setTimeout(() => {
+                    TIMMY.src = `${imgFolder}/timmyshocked.gif?v=${Date.now()}`
+                    new Audio("sound/shock.wav").play()
+                }, 100)
+
+                setTimeout(() => {
+                    DARCY.style.transform = 'translateX(100%)'
+                }, 500)
+                setTimeout(() => {
+                    TIMMY.src = `${imgFolder}/timmyrun.gif`
+                    TIMMY.style.transform = 'translateX(50vw)'
+
+                    setTimeout(() => {
+                        window.localStorage.setItem("doblanker", "true")
+                        window.location.href = "/home"
+                    }, 1000)
+
+                }, 1000)
+            })
+
+            HIDE.style.display = "block"
+        </script>
     </body>
 </html>

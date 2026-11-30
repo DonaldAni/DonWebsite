@@ -105,3 +105,20 @@ ul {
         max-width: 60%;
     }
 }
+
+#blanker {
+    position: fixed;
+        left: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+
+    background-color: black;
+
+    z-index: 100000;
+
+    opacity: 100%;
+    transition: opacity .5s linear;
+
+    pointer-events: none;
+}
