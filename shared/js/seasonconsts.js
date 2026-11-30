@@ -24,6 +24,8 @@ const birthdayStart = new Date(awesome.getFullYear(), 9, 7)
 const birthdayEnd   = new Date(awesome.getFullYear(), 9, 14)
 
 export function getSeason() { 
+    // return "birthday"
+
     // check birthday first since that overrides everything else
     if(curTime >= birthdayStart.getTime() && curTime <= birthdayEnd.getTime()) {
         return "birthday"

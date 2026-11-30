@@ -24,4 +24,15 @@ fetch("/shared/seasondata.json")
         if(seasonEffects.overlayImage) {
             OVERLAY.src = `img/overlays/${seasonEffects.overlayImage}`
         }
+
+        let jingle = "darcys-jingle.mp3"
+        if(seasonEffects.jingleOverride) {
+            jingle = seasonEffects.jingleOverride
+        }
+
+        // <page-jingle src="sound/darcys-jingle.mp3" volume="0.3"></page-jingle>
+        let pageJingle = document.createElement("page-jingle")
+            pageJingle.setAttribute("src", `sound/${jingle}`)
+            pageJingle.setAttribute("volume", 0.3)
+        document.body.append(pageJingle)
     })
