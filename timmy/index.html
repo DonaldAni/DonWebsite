@@ -73,7 +73,8 @@
             import { getSeason } from "/shared/js/seasonconsts.js"
             (async function() {
                 let imgFolder = 'img/default'
-                let soundFolder = 'sound/default' // just in case
+                let soundFolder = 'sound/default' // just in case 
+                // 6:32PM, hey kayla, its me, donnie, i mean who else could it be right, anyways im editing this because its not working right so lmk if i mess smth up on this
                 let timmyText = "hey man, whatever you do dont click me. im not supposed to be here, ill get in trouble!"
 
                 const res = await fetch("/shared/seasondata.json")
@@ -134,10 +135,10 @@
 
                     TIMMY.style.cursor = "default"
                 
-                    new Audio("sound/shout.wav").play()
+                    new Audio("sound/default/shout.wav").play()
                     setTimeout(() => {
                         TIMMY.src = `${imgFolder}/timmyshocked.gif?v=${Date.now()}`
-                        new Audio("sound/shock.wav").play()
+                        new Audio("sound/default/shock.wav").play()
                     }, 100)
 
                     setTimeout(() => {
