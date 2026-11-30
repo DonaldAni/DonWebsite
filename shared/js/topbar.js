@@ -67,6 +67,7 @@ let canpick = [
     '<audio controls> <source src="/shared/img/topbar/sound/pollyanna.ogg" type="audio/ogg"></audio>',
     'do you know the muffin man.',
     'you should definetly <a href=https://donaldani.com>commission</a> me',
+    '',
 
     // ones i added
     "fart mode: TRUE",
