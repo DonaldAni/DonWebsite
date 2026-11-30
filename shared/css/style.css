@@ -8,7 +8,11 @@
 
 @layer base {
     :root {
-        --background: linear-gradient(rgb(255, 255, 255), rgb(255, 174, 107));
+        --gradient-top: white;
+        --gradient-bottom: #ffae6b;
+
+        --hue-rotate: 0deg;
+        --overlay-opacity: 10%;
     }
 
     html {
@@ -24,12 +28,12 @@
             width: 100%;
             height: 100lvh;
 
-        background-image: var(--background);
+        background-image: linear-gradient(var(--gradient-top), var(--gradient-bottom));
         z-index: -1;
     }
 
     body {
-        background-color: #ffae6b;
+        background-color: var(--gradient-bottom);
 
         margin: 0;
         padding: 0;

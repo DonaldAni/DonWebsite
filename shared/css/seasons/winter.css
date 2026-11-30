@@ -1,14 +1,6 @@
-html {
-    filter: hue-rotate(-20deg);
-}
-
-.overlay {
-    filter: opacity(40%);
-}
-
 :root {
-    --background: linear-gradient(white, rgb(108, 189, 255));
-}
-body {
-    background-color: rgb(108, 189, 255);
+    --gradient-bottom: rgb(108, 189, 255);
+
+    --hue-rotate: -20deg;
+    --overlay-opacity: 40%;
 }

@@ -10,4 +10,9 @@
     z-index: -1;
 
     pointer-events: none;
+    opacity: var(--overlay-opacity);
+}
+
+html {
+    filter: hue-rotate(var(--hue-rotate));
 }
