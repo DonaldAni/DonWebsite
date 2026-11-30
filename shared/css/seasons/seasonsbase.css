@@ -14,5 +14,5 @@
 }
 
 html {
-    filter: hue-rotate(var(--hue-rotate));
+    filter: hue-rotate(var(--hue-rotation));
 }
