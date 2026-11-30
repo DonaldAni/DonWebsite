@@ -11,7 +11,7 @@
 
     /* determines the bottom of the background gradient */
     /* default value is a shade of orange */
-    --gradient-top: fuchsia;
+    --gradient-bottom: fuchsia;
 
     /* determines the overall hue rotation of the page */
     /* default value is 0 degrees (deg) */
