@@ -6,6 +6,7 @@ let mp = document.createElement("script")
     document.body.append(mp)
 let st = document.createElement("script")
     st.src = "/shared/js/seasontheming.js"
+    st.type = "module"
     document.body.append(st)
 
 class TopbarEntry {

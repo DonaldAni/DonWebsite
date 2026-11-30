@@ -1,3 +1,5 @@
+import { getSeason } from "./seasonconsts.js"
+
 let loadCSS = function(url) {
     let link = document.createElement("link")
         link.rel = "stylesheet"
@@ -10,7 +12,7 @@ let loadCSS = function(url) {
 fetch("/shared/seasondata.json")
     .then(res => res.json())
     .then(data => {
-        let currentSeason = data.CURRENT_SEASON
+        let currentSeason = getSeason()
         
         if(!data.seasonEffects) {
             throw new Error("could not apply seasonal theming! no season effects are defined!")
@@ -20,6 +22,7 @@ fetch("/shared/seasondata.json")
         }
         if(!data.seasonEffects[currentSeason]) {
             console.warn(`could not apply seasonal theming! no effects are defined for the current season: ${currentSeason}`)
+            return
         }
 
         let typeofCSS = typeof data.seasonEffects[currentSeason].css

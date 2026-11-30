@@ -1,6 +1,4 @@
 {
-    "CURRENT_SEASON": "winter",
-
     "seasonEffects": {
         "winter": {
             "css": [ "winter.css" ],
@@ -13,6 +11,12 @@
             "css": [ "spring.css" ],
             
             "overlayImage": "petals.gif"
+        },
+        "summer": {
+
+        },
+        "fall": {
+
         },
 
         "birthday": {
