@@ -12,6 +12,46 @@
     March 20th-June 21st
 */
 
+const seasonData = {
+    "seasonEffects": {
+        "winter": {
+            "css": [ "winter.css" ],
+
+            "darcyImage": "Darcy-WaveNEW.gif",
+            "overlayImage": "snow.gif"
+        },
+        "spring": {
+            "css": [ "spring.css" ],
+            
+            "overlayImage": "petals.gif",
+
+            "timmyFolderOverride": "short"
+        },
+        "summer": {
+            "css": [ "summer.css" ],
+
+            "overlayImage": "fire.gif",
+
+            "timmyFolderOverride": "short"
+        },
+        "fall": {
+            "css": [ "fall.css" ],
+
+            "overlayImage": "leaves.gif"
+        },
+
+        "birthday": {
+            "css": [ "birthday.css" ],
+
+            "darcyImage": "darcyfart.gif",
+            "overlayImage": "streamers.gif",
+            "jingleOverride": "darcys-jingle-birthday.mp3",
+
+            "timmyFolderOverride": "birthday"
+        }
+    }
+}
+
 const curTime = Date.now()
 const awesome = new Date()
 
@@ -23,8 +63,9 @@ const fallStart   = new Date(awesome.getFullYear(), 8, 23).getTime()
 const birthdayStart = new Date(awesome.getFullYear(), 9, 7)
 const birthdayEnd   = new Date(awesome.getFullYear(), 9, 14)
 
-export function getSeason() { 
+function getSeason() { 
     // return "birthday"
+    return "summer"
 
     // check birthday first since that overrides everything else
     if(curTime >= birthdayStart.getTime() && curTime <= birthdayEnd.getTime()) {
@@ -40,4 +81,21 @@ export function getSeason() {
     } else if(curTime >= fallStart && curTime < winterStart) {
         return "fall"
     }
+}
+
+export function getSeasonEffects() {
+    let currentSeason = getSeason()
+        
+    if(!seasonData.seasonEffects) {
+        throw new Error("could not apply seasonal theming! no season effects are defined!")
+    }
+    if(!currentSeason) {
+        throw new Error("could not apply seasonal theming! no current season is set!")
+    }
+    if(!seasonData.seasonEffects[currentSeason]) {
+        console.warn(`could not apply seasonal theming! no effects are defined for the current season: ${currentSeason}`)
+        return
+    }
+
+    return seasonData.seasonEffects[currentSeason]
 }

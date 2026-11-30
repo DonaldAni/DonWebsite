@@ -70,94 +70,76 @@
         </div>
 
         <script type="module">
-            import { getSeason } from "/shared/js/seasonconsts.js"
-            (async function() {
-                let imgFolder = 'img/default'
-                let soundFolder = 'sound/default' // just in case 
-                // 6:32PM, hey kayla, its me, donnie, i mean who else could it be right, anyways im editing this because its not working right so lmk if i mess smth up on this
-                let timmyText = "hey man, whatever you do dont click me. im not supposed to be here, ill get in trouble!"
+            import { getSeasonEffects } from "/shared/js/seasonconsts.js"
 
-                const res = await fetch("/shared/seasondata.json")
-                const data = await res.json()
-
-                let currentSeason = getSeason()
-        
-                if(!data.seasonEffects) {
-                    throw new Error("could not apply seasonal theming! no season effects are defined!")
-                }
-                if(!currentSeason) {
-                    throw new Error("could not apply seasonal theming! no current season is set!")
-                }
-                if(!data.seasonEffects[currentSeason]) {
-                    console.warn(`could not apply seasonal theming! no effects are defined for the current season: ${currentSeason}`)
-                    return
-                }
-
-                let seasonEffects = data.seasonEffects[currentSeason]
-                if(seasonEffects.timmyImageFolderOverride) {
-                    imgFolder = `img/${seasonEffects.timmyImageFolderOverride}`
-                }
-                if(seasonEffects.timmySoundFolderOverride) {
-                    soundFolder = `sound/${seasonEffects.timmySoundFolderOverride}`
-                }
-                if(seasonEffects.timmyTextOverride) {
-                    timmyText = seasonEffects.timmyTextOverride
-                }
-
-                const TIMMY = document.getElementById("timmy")
-                const TIMMY_TX = document.getElementById("timmytx")
-                const DARCY = document.getElementById("darcy")
-
-                const HIDE = document.getElementById("hide")
-
-                TIMMY_TX.innerHTML = timmyText
-
-                TIMMY.src = `${imgFolder}/timmytalk.gif`
-
-                let slideOut = function() {
-                    DARCY.style.transform = 'translateX(0%)'
-                }
-                let slideIn = function() {
-                    DARCY.style.transform = 'translateX(100%)'
-                }
-
-                TIMMY.addEventListener("mouseenter", slideOut)
-                TIMMY.addEventListener("mouseleave", slideIn)
-
-                TIMMY.addEventListener("click", () => {
-                    TIMMY_TX.remove()
-
-                    TIMMY.removeEventListener("mouseenter", slideOut)
-                    TIMMY.removeEventListener("mouseleave", slideIn)
-                    
-                    DARCY.src = `${imgFolder}/darcyshout.gif?v=${Date.now()}`
-                    DARCY.style.display = "block"
-
-                    TIMMY.style.cursor = "default"
+            let imgFolder = 'img/default'
+            let soundFolder = 'sound/default' // just in case
+            let timmyText = "hey man, whatever you do dont click me. im not supposed to be here, ill get in trouble!"
+            
+            let seasonEffects = getSeasonEffects()
+            if(seasonEffects.timmyImageFolderOverride) {
+                imgFolder = `img/${seasonEffects.timmyImageFolderOverride}`
+            }
+            if(seasonEffects.timmySoundFolderOverride) {
+                soundFolder = `sound/${seasonEffects.timmySoundFolderOverride}`
+            }
+            if(seasonEffects.timmyTextOverride) {
+                timmyText = seasonEffects.timmyTextOverride
+            }
+            
+            const TIMMY = document.getElementById("timmy")
+            const TIMMY_TX = document.getElementById("timmytx")
+            const DARCY = document.getElementById("darcy")
+            
+            const HIDE = document.getElementById("hide")
+            
+            TIMMY_TX.innerHTML = timmyText
+            
+            TIMMY.src = `${imgFolder}/timmytalk.gif`
+            
+            let slideOut = function() {
+                DARCY.style.transform = 'translateX(0%)'
+            }
+            let slideIn = function() {
+                DARCY.style.transform = 'translateX(100%)'
+            }
+            
+            TIMMY.addEventListener("mouseenter", slideOut)
+            TIMMY.addEventListener("mouseleave", slideIn)
+            
+            TIMMY.addEventListener("click", () => {
+                TIMMY_TX.remove()
                 
-                    new Audio("sound/default/shout.wav").play()
+                TIMMY.removeEventListener("mouseenter", slideOut)
+                TIMMY.removeEventListener("mouseleave", slideIn)
+                
+                DARCY.src = `${imgFolder}/darcyshout.gif?v=${Date.now()}`
+                DARCY.style.display = "block"
+                
+                TIMMY.style.cursor = "default"
+                
+                new Audio(`${soundFolder}/shout.wav`).play()
+                setTimeout(() => {
+                    TIMMY.src = `${imgFolder}/timmyshocked.gif?v=${Date.now()}`
+                    new Audio(`${soundFolder}/shock.wav`).play()
+                }, 100)
+                
+                setTimeout(() => {
+                    DARCY.style.transform = 'translateX(100%)'
+                }, 500)
+                setTimeout(() => {
+                    TIMMY.src = `${imgFolder}/timmyrun.gif`
+                    TIMMY.style.transform = 'translateX(50vw)'
+                    
                     setTimeout(() => {
-                        TIMMY.src = `${imgFolder}/timmyshocked.gif?v=${Date.now()}`
-                        new Audio("sound/default/shock.wav").play()
-                    }, 100)
-
-                    setTimeout(() => {
-                        DARCY.style.transform = 'translateX(100%)'
-                    }, 500)
-                    setTimeout(() => {
-                        TIMMY.src = `${imgFolder}/timmyrun.gif`
-                        TIMMY.style.transform = 'translateX(50vw)'
-
-                        setTimeout(() => {
-                            window.localStorage.setItem("doblanker", "true")
-                            window.location.href = "/home"
-                        }, 1000)
-
+                        window.localStorage.setItem("doblanker", "true")
+                        window.location.href = "/home"
                     }, 1000)
-                })
-
-                HIDE.style.display = "block"
-            })()
+                    
+                }, 1000)
+            })
+            
+            HIDE.style.display = "block"
         </script>
     </body>
 </html>

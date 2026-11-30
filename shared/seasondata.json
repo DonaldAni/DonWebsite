@@ -1,3 +1,5 @@
+// i moved this stuff into seasonconsts.js
+
 {
     "seasonEffects": {
         "winter": {
