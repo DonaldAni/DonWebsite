@@ -118,10 +118,10 @@
                 
                 TIMMY.style.cursor = "default"
                 
-                new Audio(`${soundFolder}/shout.wav`).play()
+                new Audio(`${soundFolder}/shout.ogg`).play()
                 setTimeout(() => {
                     TIMMY.src = `${imgFolder}/timmyshocked.gif?v=${Date.now()}`
-                    new Audio(`${soundFolder}/shock.wav`).play()
+                    new Audio(`${soundFolder}/shock.ogg`).play()
                 }, 100)
                 
                 setTimeout(() => {
