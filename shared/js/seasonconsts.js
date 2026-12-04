@@ -17,7 +17,7 @@ const seasonData = {
         "winter": {
             "css": [ "winter.css" ],
 
-            "darcyImage": "Darcy-WaveNEW.gif",
+            "darcyImage": "darcy-christmas.gif",
             "overlayImage": "snow.gif",
             "jingleOverride": "darcys-jingle-winter.ogg",
         },
