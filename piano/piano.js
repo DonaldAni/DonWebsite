@@ -30,7 +30,8 @@ const canplay = [
     "sound/piano13.mp3",
     "sound/piano14.mp3",
     "sound/piano15.mp3",
-    "sound/piano16.mp3"
+    "sound/piano16.mp3",
+    "sound/piano17.mp3"
 ]
 
 const songnames = [
@@ -48,8 +49,9 @@ const songnames = [
     "Eight Melodies (Mother 1)",
     "Eight Melodies (Mother 2/Earthbound)",
     "Love Theme (Mother 3)",
-    "A WAY OUT",
-    "Return of The Mack"
+    "Boy Meets Girl",
+    "Return of The Mack",
+    "A WAY OUT"
 ]
 
 const serieses = [
@@ -67,8 +69,9 @@ const serieses = [
     "mother",
     "mother",
     "mother",
-    "awayout",
-    "misc"
+    "mother",
+    "misc",
+    "awayout"
 ]
 
 function populatesonglist() {
