@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>What are you doing here?</title>
+
+        <style>
+            @import url("/shared/css/fonts.css");
+
+            :root {
+                --side-padding: 1rem;
+                --padding: 1rem;
+            }
+
+            body {
+                padding: 0;
+                margin: 0;
+
+                font-family: "freshman";
+                color: #fc9;
+                -webkit-text-stroke: 2px #f63;
+
+                background-color: rgb(48, 40, 37);
+
+                display: flex;
+                    flex-direction: column;
+
+                height: 100vh;
+                overflow: hidden;
+            }
+
+            #banner {
+                background-color: orangered;
+                border-bottom: 3px solid #f63;
+
+                box-shadow: 0px 6px 6px rgba(0, 0, 0, 0.5);
+
+                position: relative;
+
+                padding: var(--padding);
+                padding-left: var(--side-padding);
+                padding-right: var(--side-padding);
+            }
+            #banner > img:not(#join) {
+                /* height: 80px;  */
+                max-width: 65%;
+                max-height: 100px;
+            }
+            #banner > p {
+                position: absolute;
+                    right:var(--side-padding);
+                    bottom:var(--padding);
+
+                margin: 0;
+
+                text-align: right;
+                font-size: calc(1vw + 1.1rem);
+            }
+            
+            #join {
+                position: absolute;
+                    right: var(--side-padding);
+                    top: var(--padding);
+
+                height: 30%;
+
+                transition: transform 0.25s ease, filter 0.25s ease;
+            }
+            #join:hover {
+                /* make it bigger when its hovered */
+                transform: scale(1.15);
+                /* make it brighter when hovered */
+                filter: brightness(125%);
+
+                cursor: pointer;
+            }
+
+            #content {
+                flex-grow: 1;
+                width: 100%;
+            }
+
+            #content > h1 {
+                text-align: center;
+                font-size: 30pt;
+
+                margin-top: 13.4px;
+                margin-bottom: 0;
+            }
+            #content > hr {
+                width: 90%;
+                border: 1px solid #00000080;
+            }
+
+            #channels {
+                margin-left: var(--padding);
+                margin-right: var(--padding);
+
+                height: 20%;
+                overflow-y: scroll;
+            }
+            .channelname {
+                font-size: 30pt;
+
+                -webkit-text-stroke: 0px;
+                color: white;
+            }
+            .channelsub {
+                font-size: 15pt;
+
+                font-family: "comic sans";
+            }
+
+            #members {
+                position: absolute;
+                    left: var(--padding);
+                    bottom: var(--padding);
+
+                    right: 50%;
+                    top: 70%;
+
+                background-color: #0008;
+
+                overflow-y: scroll;
+                /* height: calc(505 / ) */
+
+                scrollbar-color: #f63 #251f1d;
+                scrollbar-width: thin;
+            }
+
+            .separator {
+                padding-left: calc(var(--padding) / 2);
+
+                margin-left: calc(var(--padding) / 2);
+                margin-right: calc(var(--padding) / 2);
+
+                margin-bottom: 0;
+                margin-top: 8;
+
+                --color: #ffffff;
+                opacity: 50%;
+
+                -webkit-text-stroke: 0px;
+                color: var(--color);
+                border-bottom: 2px solid var(--color);
+            }
+
+            .member {
+                padding: .5rem;
+
+                display: flex;
+                    align-items: center;
+            }
+            .memberpfp {
+                border-radius: 100%;
+
+                /* margin-right: 1rem; */
+
+                height: 64px;
+                width: 64px;
+            }
+            .grow {
+                flex-grow: 1;
+                text-align: center;
+            }
+            .membername {
+                font-size: 20pt;
+                margin: 0;
+
+                --color: #fe7808;
+                -webkit-text-stroke-color: var(--color);
+                color: contrast-color(var(--color));
+            }
+
+            #timmy {
+                position: absolute;
+                    right: 0;
+                    bottom: 0;
+
+                    max-width: 50%;
+                    max-height: 400px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="banner">
+            <img src="img/discord-logo.gif">
+            <p>
+                <span id="usercount">0</span> users online
+                <br>
+                <span id="botcount">0</span> bots online
+            </p>
+
+            <img id="join" src="img/join-button.gif">
+        </div>
+        <div id="content">
+            <h1>Function o' Ani</h1>
+            <hr>
+
+            <div id="channels">
+            </div>
+
+            <div id="members"></div>
+        </div>
+
+        <img id="timmy" src="img/timmy.gif">
+    </body>
+
+    <script>
+        fetch("https://phil.kayladotcom.org/donserver")
+            .then(res => res.json())
+            .then(data => {
+                console.log(data)
+
+                document.getElementById("usercount").innerText = data.members.users.length
+                document.getElementById("botcount").innerText = data.members.bots.length
+
+                // load channels
+                const channels = document.getElementById("channels")
+
+                for(const categoryname of Object.keys(data.channels)) {
+                    const category = data.channels[categoryname]
+
+                    let separator = document.createElement("p")
+                        separator.className = "separator"
+                        separator.innerText = categoryname
+
+                    channels.append(separator)
+
+                    for(const channel of category) {
+                        let channelname = document.createElement("p")
+                            channelname.className = "channelname"
+                            channelname.innerText = channel.name
+
+                            let channelsub = document.createElement("sub")
+                                channelsub.className = "channelsub"
+                                
+                                switch(channel.type) {
+                                    case "text":
+                                        let lastactivity = new Date(channel.last_activity)
+                                        
+                                        // channelsub.innerText = `last activity: `
+                                    break
+
+                                    case "forum":
+                                        let numposts = channel.numposts
+                                        channelsub.innerText = `${numposts} posts`
+                                }
+
+                            channelname.append(channelsub)
+                        channels.append(channelname)
+                    }
+                }
+
+                // load members
+                const members = document.getElementById("members")
+
+                let lastrole = ""
+                for(const user of data.members.users) {
+                    if(lastrole != user.toprole.name) {
+                        lastrole = user.toprole.name
+
+                        let separator = document.createElement("p")
+                            separator.className = "separator"
+                            separator.innerText = lastrole
+
+                        members.append(separator)
+                    }
+
+                    let member = document.createElement("div")
+                        member.className = "member"
+
+                        let pfpcont = document.createElement("div")
+                            pfpcont.className = "pfpcont"
+
+                            let pfp = document.createElement("img")
+                                pfp.className = "memberpfp"
+                                pfp.src = user.pfp.slice(0,-4) + "64"
+
+                            pfpcont.append(pfp)
+                        member.append(pfpcont)
+
+                        let grow = document.createElement("div")
+                            grow.className = "grow"
+
+                            let name = document.createElement("p")
+                                name.className = "membername"
+                                name.innerText = user.name
+                                name.style.setProperty("--color", user.toprole.color)
+
+                            grow.append(name)
+                        member.append(grow)
+
+                    members.append(member)
+                }
+
+                document.getElementById("join").addEventListener("click", () => {
+                    window.open(data.invite, "_blank", "noopener,noreferrer")
+                })
+            })
+    </script>
+</html>

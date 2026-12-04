@@ -38,6 +38,32 @@
             <phil-ad type="vertical"></phil-ad>
         </div>
 
+        <div style="
+            position: fixed;
+                left: 100%;
+                top: 8vh;
+                bottom: 0%;
+
+            height: calc(100% - 8vh);
+
+            z-index: 1000;
+
+            /* transform: translateX(-100%); */
+            transition: .2s transform ease;
+        " id="discord">
+            <img src="img/discordtab.png" style="
+                position: absolute;
+                right: 100%;
+                bottom: 0%;
+            ">
+            <iframe 
+                src="discord/index.html" 
+                width="680" 
+                allowtransparency="true" 
+                style="height: 100%;"
+            ></iframe>
+        </div>
+
         <div class="statuscontainer">
             <h3>Don's Little Notes</h3>
                  <center>
@@ -124,5 +150,15 @@
         <script src="https://donaldapi.kayladotcom.org/philads/webring.js?v=1"></script>
         
         <script src="seasonaleffects.js" type="module"></script>
+
+        <script>
+            const dc = document.getElementById("discord")
+            dc.addEventListener("mouseenter", () => {
+                dc.style.transform = "translateX(-100%)"
+            })
+            dc.addEventListener("mouseleave", () => {
+                dc.style.transform = "translateX(0%)"
+            })
+        </script>
     </body>
 </html>
