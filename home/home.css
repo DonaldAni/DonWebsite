@@ -1,9 +1,8 @@
 .statuscontainer {
     position: absolute;
-        right: 2%;
-        top: 10%;
-
-        width: 23%;
+    left: 75%;
+    right: 2%;
+    top: 10%;
 
     background-color: rgba(255, 255, 255, 1);
     background-image: url("img/notepaper.png");
