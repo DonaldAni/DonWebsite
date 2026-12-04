@@ -13,42 +13,42 @@
 */
 
 const seasonData = {
-    "seasonEffects": {
-        "winter": {
-            "css": [ "winter.css" ],
+    seasonEffects: {
+        winter: {
+            css: [ "winter.css" ],
 
-            "darcyImage": "darcy-christmas.gif",
-            "overlayImage": "snow.gif",
-            "jingleOverride": "darcys-jingle-winter.ogg",
+            darcyImage: "darcy-christmas.gif",
+            overlayImage: "snow.gif",
+            jingleOverride: "darcys-jingle-winter.ogg",
         },
-        "spring": {
-            "css": [ "spring.css" ],
+        spring: {
+            css: [ "spring.css" ],
             
-            "overlayImage": "petals.gif",
+            overlayImage: "petals.gif",
 
-            "timmyFolderOverride": "short"
+            timmyFolderOverride: "short"
         },
-        "summer": {
-            "css": [ "summer.css" ],
+        summer: {
+            css: [ "summer.css" ],
 
-            "overlayImage": "fire.gif",
+            overlayImage: "fire.gif",
 
-            "timmyFolderOverride": "short"
+            timmyFolderOverride: "short"
         },
-        "fall": {
-            "css": [ "fall.css" ],
+        fall: {
+            css: [ "fall.css" ],
 
-            "overlayImage": "leaves.gif"
+            overlayImage: "leaves.gif"
         },
 
-        "birthday": {
-            "css": [ "birthday.css" ],
+        birthday: {
+            css: [ "birthday.css" ],
 
-            "darcyImage": "darcyfart.gif",
-            "overlayImage": "streamers.gif",
-            "jingleOverride": "darcys-jingle-birthday.mp3",
+            darcyImage: "darcyfart.gif",
+            overlayImage: "streamers.gif",
+            jingleOverride: "darcys-jingle-birthday.mp3",
 
-            "timmyFolderOverride": "birthday"
+            timmyFolderOverride: "birthday"
         }
     }
 }
