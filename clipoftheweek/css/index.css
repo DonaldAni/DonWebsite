@@ -11,7 +11,7 @@
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     
-    row-gap: 15px;
+    row-gap: 5px;
     column-gap: 5px;
 }
 @media (max-width: 1000px) {
@@ -30,10 +30,11 @@ video-card {
 
     /* border: 1px solid lime; */
 
-    transition: background-color .065s linear;
+    transition: background-color .065s linear, transform .065s linear;
 }
 video-card:hover:not(#cotycontainer video-card) {
     background-color: rgb(65, 65, 65);
+    transform: scale(101%);
     cursor: pointer;
 }
 video-card:active {
