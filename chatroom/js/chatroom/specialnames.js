@@ -36,7 +36,7 @@ export const namemap = {
     "sans": new SpecialName('#3a3cc0', 'sansrecieve'), // etc
     "astranova": new SpecialName('#be24d3', 'astranovarecieve'), // etc
     "2011x": new SpecialName('#d81010', '2011recieve'), // etc
-    "Milo": new SpecialName('#233edb', 'milorecieve') // etc
+    "milo": new SpecialName('#233edb', 'milorecieve') // etc
 }
 
 export function checkifspecial(name) {
