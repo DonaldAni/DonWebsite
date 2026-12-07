@@ -86,6 +86,21 @@
             if(seasonEffects.timmyTextOverride) {
                 timmyText = seasonEffects.timmyTextOverride
             }
+
+            const TIMMY_IMAGES = {
+                talk: `${imgFolder}/timmytalk.gif`,
+                shocked: `${imgFolder}/timmyshocked.gif?v=${Date.now()}`,
+                run: `${imgFolder}/timmyrun.gif`
+            }
+            const DARCY_IMAGES = {
+                shout: `${imgFolder}/darcyshout.gif?v=${Date.now()}`,
+                idle: `${imgFolder}/darcyidle.png`
+            }
+
+            const SOUNDS = {
+                shout: new Audio(`${soundFolder}/shout.ogg`),
+                shock: new Audio(`${soundFolder}/shock.ogg`)
+            }
             
             const TIMMY = document.getElementById("timmy")
             const TIMMY_TX = document.getElementById("timmytx")
@@ -95,7 +110,17 @@
             
             TIMMY_TX.innerHTML = timmyText
             
-            TIMMY.src = `${imgFolder}/timmytalk.gif`
+            TIMMY.src = TIMMY_IMAGES.talk
+            DARCY.src = DARCY_IMAGES.idle
+
+            // preload timmy images
+            for(const key of Object.keys(TIMMY_IMAGES)) {
+                new Image().src = TIMMY_IMAGES[key]
+            }
+            // preload darcy images
+            for(const key of Object.keys(DARCY_IMAGES)) {
+                new Image().src = DARCY_IMAGES[key]
+            }
             
             let slideOut = function() {
                 DARCY.style.transform = 'translateX(0%)'
@@ -113,22 +138,22 @@
                 TIMMY.removeEventListener("mouseenter", slideOut)
                 TIMMY.removeEventListener("mouseleave", slideIn)
                 
-                DARCY.src = `${imgFolder}/darcyshout.gif?v=${Date.now()}`
+                DARCY.src = DARCY_IMAGES.shout
                 DARCY.style.display = "block"
                 
                 TIMMY.style.cursor = "default"
                 
-                new Audio(`${soundFolder}/shout.ogg`).play()
+                SOUNDS.shout.play()
                 setTimeout(() => {
-                    TIMMY.src = `${imgFolder}/timmyshocked.gif?v=${Date.now()}`
-                    new Audio(`${soundFolder}/shock.ogg`).play()
+                    TIMMY.src = TIMMY_IMAGES.shocked
+                    SOUNDS.shock.play()
                 }, 200)
                 
                 setTimeout(() => {
                     DARCY.style.transform = 'translateX(100%)'
                 }, 500)
                 setTimeout(() => {
-                    TIMMY.src = `${imgFolder}/timmyrun.gif`
+                    TIMMY.src = TIMMY_IMAGES.run
                     TIMMY.style.transform = 'translateX(50vw)'
                     
                     setTimeout(() => {
