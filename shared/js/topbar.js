@@ -28,7 +28,7 @@ let toadd = [
     new TopbarEntry("ask", "/questions"),
     new TopbarEntry("chat", "/chatroom"),
     new TopbarEntry("blog", "/blog"),
-    new TopbarEntry("ads", "https://donaldapi.kayladotcom.org/philads/submit.html"),
+    new TopbarEntry("ads", "https://api.donaldani.org/philads/submit.html"),
     new TopbarEntry("VC", "/voicechat"),
 ]
 
@@ -104,8 +104,8 @@ let canpick = [
     'bruh meme',
     'poop mode: <span style="color: red;">OFF</span>',
     'press ctrl+p',
-    'ay, <a target="_blank" href="https://donaldapi.kayladotcom.org/philads/submit.html">submit an ad</a>, why dont ya?',
-    'be a pal, <a target="_blank" href="https://donaldapi.kayladotcom.org/philads/implementing.html">support philads</a>',
+    'ay, <a target="_blank" href="https://api.donaldani.org/philads/submit.html">submit an ad</a>, why dont ya?',
+    'be a pal, <a target="_blank" href="https://api.donaldani.org/philads/implementing.html">support philads</a>',
     'now with lerping functionality',
     'would you still love me if i was <span style="color: #93C44D">Made With GameMaker: Studio</span>',
     'the only portfolio website with an API backend',

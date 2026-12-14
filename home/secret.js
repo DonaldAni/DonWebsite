@@ -63,7 +63,7 @@ secretbutton.addEventListener("click", async () => {
 
     var input = secretinput.value
 
-    var res = await fetch(`https://donaldapi.kayladotcom.org/verifysecret/${input}`)
+    var res = await fetch(`https://api.donaldani.org/verifysecret/${input}`)
     res = await res.json()
 
     if(res.valid) {

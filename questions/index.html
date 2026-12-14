@@ -94,7 +94,7 @@
 </html>
 <script>
     const ANSWERED = document.getElementById("answered")
-    const TOGET = "https://donaldapi.kayladotcom.org/ask"
+    const TOGET = "https://api.donaldani.org/ask"
 
     async function getquestions() {
         await fetch(TOGET).then((data) => data.json()).then((data) => {
@@ -165,4 +165,4 @@
 
 <script src="/shared/js/topbar.js"></script>
 <script src="/shared/js/jingle.js"></script>
-<script src="https://donaldapi.kayladotcom.org/philads/webring.js?v=1"></script>
+<script src="https://api.donaldani.org/philads/webring.js?v=1"></script>

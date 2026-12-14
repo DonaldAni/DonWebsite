@@ -1,4 +1,4 @@
-const CONNECT_ENDPOINT = "https://donaldapi.kayladotcom.org/voicechat/connect"
+const CONNECT_ENDPOINT = "https://api.donaldani.org/voicechat/connect"
 const config = {
     iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] // temp
 }
