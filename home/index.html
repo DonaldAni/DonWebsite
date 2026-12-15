@@ -141,6 +141,7 @@
             if(localStorage.getItem("doblanker") != "true") {
                 document.getElementById("blanker").remove()
             } else {
+                document.getElementById("blanker").style.opacity = "0%"
                 localStorage.setItem("doblanker", "false")
             }
         </script>
@@ -151,7 +152,7 @@
         <!-- <script src="/shared/js/musicplayer.js"></script> -->
         <script src="https://api.donaldani.org/philads/webring.js?v=1"></script>
         
-        <script src="seasonaleffects.js" type="module"></script>
+        <!-- <script src="seasonaleffects.js" type="module"></script> -->
 
         <script>
             const dc = document.getElementById("discord")

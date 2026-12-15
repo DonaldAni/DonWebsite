@@ -4,10 +4,10 @@
 let mp = document.createElement("script")
     mp.src = "/shared/js/musicplayer.js"
     document.body.append(mp)
-let st = document.createElement("script")
+/*let st = document.createElement("script")
     st.src = "/shared/js/seasontheming.js"
     st.type = "module"
-    document.body.append(st)
+    document.body.append(st)*/
 
 class TopbarEntry {
     constructor(img, link, social=false) {
