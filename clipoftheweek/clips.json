@@ -147,7 +147,12 @@
         "thumbnail": "week2.png",
         "week": "6/15/26",
         "title": "Homer.. is That You?",
-        "description": "was in vc with <a href=\"https://www.youtube.com/@astranovayt\">Astranova</a> when this happened, a cool va guy showed up, check <a href=\"https://www.youtube.com/@TizzyThePony\">him</a> out!"
+        "description": "was in vc with <a href=\"https://www.youtube.com/@astranovayt\">Astranova</a> when this happened, a cool va guy showed up, check <a href=\"https://www.youtube.com/@TizzyThePony\">him</a> out!",
+    
+        "featuring": [
+            "donald",
+            "homer"
+        ]
     },
     "teleporter.mp4": {
         "thumbnail": "week1.png",
