@@ -7,7 +7,6 @@ function saveseen(newdata) {
 }
 
 const CLIP_PAGE = (window.location.hostname !== "localhost") ? "clip" : "clip.html"
-
 function getdurationofvideo(filename) {
     return new Promise((resolve, reject) => {
         let video = document.createElement("video")
@@ -54,12 +53,14 @@ class VideoCard extends HTMLElement {
     }
 
     async doit() {
+        let seenlist = loadseen()
+
         this.thumbnail = this.getAttribute("thumbnail")
         this.week = this.getAttribute("week")
         this.year = this.getAttribute("year")
         this.title = this.getAttribute("title")
         this.goesto = this.getAttribute("goesto")
-        this.latest = this.getAttribute("latest") === "true"
+        this.latest = seenlist.includes(this.goesto)
 
         let seen = false
         for(const vid of loadseen()) {
@@ -150,45 +151,59 @@ class VideoCard extends HTMLElement {
 
 customElements.define("video-card", VideoCard)
 
-fetch("clips.json")
-    .then(response => response.json())
-    .then(data => {
-        if(!localStorage.getItem(SEEN_KEY)) {
+if(!localStorage.getItem(SEEN_KEY)) {
+    fetch("clips.json")
+        .then(response => response.json())
+        .then(data => {
             let skippedfirst = false
-
+            
             let def = []
             for(const key of Object.keys(data)) {
                 if(!skippedfirst) {
                     skippedfirst = true
                     continue
                 }
-
+                
                 def.push(key)
             }
-
+            
             localStorage.setItem(SEEN_KEY, JSON.stringify(def))
-        }
-
-        let seen = loadseen()
-
-        for(const clipkey of Object.keys(data)) {
-            let clipdata = data[clipkey]
-
-            let card = document.createElement("video-card")
-                card.setAttribute("thumbnail", clipdata.thumbnail)
-                card.setAttribute("week", clipdata.week)
-                card.setAttribute("title", clipdata.title)
-
-                let isseen = seen.includes(clipkey)
+            
+            for(const clipkey of Object.keys(data)) {
+                console.log(clipkey)
+                let card = document.querySelector(`video-card[goesto="${clipkey}"]`)
+                if(!card) {
+                    continue
+                }
+                
+                let isseen = def.includes(clipkey)
                 card.setAttribute("latest", !isseen)
+            }
 
-                card.setAttribute("goesto", clipkey)
+            // let seen = loadseen()
 
-            CARD_CONTAINER.appendChild(card)
-        }
+            // for(const clipkey of Object.keys(data)) {
+            //     let clipdata = data[clipkey]
 
-        LOADING_TEXT.remove()
-    })
+            //     let card = document.createElement("video-card")
+            //         card.setAttribute("thumbnail", clipdata.thumbnail)
+            //         card.setAttribute("week", clipdata.week)
+            //         card.setAttribute("title", clipdata.title)
+
+            //         let isseen = seen.includes(clipkey)
+            //         card.setAttribute("latest", !isseen)
+
+            //         card.setAttribute("goesto", clipkey)
+
+            //     CARD_CONTAINER.appendChild(card)
+            // }
+
+
+            LOADING_TEXT.remove()
+        })
+} else {
+    LOADING_TEXT.remove()
+}
 
 let coty = document.getElementById("cotycontainer")
 if(coty) {

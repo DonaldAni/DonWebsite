@@ -84,6 +84,7 @@ async function lookforclipdata(data) {
             let pfp = document.createElement("img")
                 pfp.src = (await imageExists(pfpsrc)) ? pfpsrc : 'pfps/default.png'
                 pfp.title = `This clip features ${person.charAt(0).toUpperCase() + person.slice(1)}`
+                pfp.style.imageRendering = "pixelated"
 
             FEATURING.append(pfp)
         }
