@@ -141,7 +141,7 @@ class VideoCard extends HTMLElement {
             }
             saveseen(seen)
 
-            window.location.href = `clip.html?clip=${this.goesto}`
+            window.location.href = `clip?clip=${this.goesto}`
         })
     }
 }
@@ -197,6 +197,6 @@ if(coty) {
         }
         saveseen(seen)
 
-        window.location.href = `clip.html?clip=${coty.getAttribute("goesto")}`
+        window.location.href = `clip?clip=${coty.getAttribute("goesto")}`
     })
 }
