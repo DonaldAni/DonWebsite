@@ -180,23 +180,25 @@ if(!localStorage.getItem(SEEN_KEY)) {
                 card.setAttribute("latest", !isseen)
             }
 
-            // let seen = loadseen()
+            if(window.location.hostname === "localhost" && window.location.port != "2444") {
+                let seen = loadseen()
 
-            // for(const clipkey of Object.keys(data)) {
-            //     let clipdata = data[clipkey]
+                for(const clipkey of Object.keys(data)) {
+                    let clipdata = data[clipkey]
 
-            //     let card = document.createElement("video-card")
-            //         card.setAttribute("thumbnail", clipdata.thumbnail)
-            //         card.setAttribute("week", clipdata.week)
-            //         card.setAttribute("title", clipdata.title)
+                    let card = document.createElement("video-card")
+                        card.setAttribute("thumbnail", clipdata.thumbnail)
+                        card.setAttribute("week", clipdata.week)
+                        card.setAttribute("title", clipdata.title)
 
-            //         let isseen = seen.includes(clipkey)
-            //         card.setAttribute("latest", !isseen)
+                        let isseen = seen.includes(clipkey)
+                        card.setAttribute("latest", !isseen)
 
-            //         card.setAttribute("goesto", clipkey)
+                        card.setAttribute("goesto", clipkey)
 
-            //     CARD_CONTAINER.appendChild(card)
-            // }
+                    CARD_CONTAINER.appendChild(card)
+                }
+            }
 
 
             LOADING_TEXT.remove()
