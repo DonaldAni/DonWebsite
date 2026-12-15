@@ -7,6 +7,8 @@
         <link rel="stylesheet" href="css/clipoftheweek.css">
         <link rel="stylesheet" href="css/clip.css">
         <link rel="stylesheet" href="css/index.css">
+        <link rel="stylesheet" href="css/comments.css">
+
         <link rel="icon" type="image/png" href="/shared/img/DarcyIcon.png">
 
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,10 +36,36 @@
             <i id="description">description goes here</i>
 
             <div style="height: 30px"></div>
-            <a href="./"><p id="goback">back to clip list</p></a>
+            <a href="./"><p id="goback" style="display:inline">back to clip list</p></a>
+            <br><div style="height: 30px"></div>
+            <div id="comments">
+                <h2>comments</h2>
+                <hr>
+                <br>
+                <div id="commentinput">
+                    <input type="text" placeholder="name" id="nameinput" autocomplete="off" maxlength="20">
+                    <br><div style="height:10px"></div>
+                    
+                    <textarea style="resize: none" placeholder="comment" id="contentinput" autocomplete="off" maxlength="2000"></textarea>
+
+                    <br><div style="height:10px"></div>
+
+                    <div style="text-align: center;">
+                        <button id="post">post comment</button>
+                    </div>
+                </div>
+
+                <br><br>
+
+                <i id="commentstatus">loading comments...</i>
+                <div id="commentlist" style="display: none;">
+
+                </div>
+            </div>
         </div>
     </body>
 </html>
 
 <script src="js/clip.js"></script>
+<script src="js/comments.js"></script>
 <script src="/shared/js/topbar.js"></script>

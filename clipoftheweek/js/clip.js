@@ -58,6 +58,8 @@ async function lookforclipdata(data) {
     CLIP_SOURCE.src = `videos/${clip}`
     CLIP.load()
 
+    document.getElementById("comments").style.display = "unset"
+
     TITLE.innerText = gottenclip.title
     DESCRIPTION.innerHTML = gottenclip.description
 

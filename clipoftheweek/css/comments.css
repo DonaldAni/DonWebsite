@@ -1,0 +1,120 @@
+#comments {
+    display: none;
+}
+
+#commentinput {
+    text-align: left;
+    
+    width: 30%;
+    margin: auto;
+}
+#commentinput:has(button:disabled) {
+    opacity: 50%;
+}
+
+#commentinput > input[type="text"] {
+    width: 50%;
+    
+    background-color: black;
+    color: white;
+    
+    border: 1px solid white;
+    
+    
+    font-family: inherit;
+}
+#commentinput > input[type="text"]::placeholder {
+    color: gray;
+    opacity: 100%;
+}
+#commentinput > input[type="text"]:disabled {
+    background-color: rgb(27, 27, 27);
+    cursor: not-allowed;
+}
+
+#commentinput > textarea {
+    resize: none;
+    
+    width: 100%;
+    min-height: 6em;
+    
+    background-color: black;
+    color: white;
+    border: 1px solid white;
+    
+    font-family: inherit;
+}
+#commentinput > textarea::placeholder {
+    color: gray;
+    opacity: 100%;
+}
+#commentinput > textarea:disabled {
+    background-color: rgb(27,27,27);
+    cursor: not-allowed;
+}
+
+#post {
+    /* background-color: #161612;
+    border: 1px solid white;
+    color: white; */
+    
+    /* border-radius: .25em; */
+}
+#post:disabled {
+    cursor: not-allowed;
+}
+
+@media(max-width: 1000px) {
+    #commentinput {
+        width: 80%;
+    }
+}
+
+.comment {
+    width: 35%;
+    text-align: left;
+    margin: auto;
+    
+    border: 2px solid white;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    
+    margin-bottom: 2em;
+    
+    position: relative;
+}
+
+.comment-top {
+    padding-bottom: 2px;
+    border-bottom: 1px solid white;
+    
+    display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+    
+    /* position: relative; */
+}
+
+.comment-date {
+    margin: 0;
+    
+    /* position: absolute;
+    right: 1rem;
+    top: 1rem; */
+    
+    font-style: italic;
+    font-size: 80%;
+}
+.comment-name {
+    margin-bottom: 0;
+}
+
+@media(max-width: 1000px) {
+    .comment {
+        width: 90%;
+    }
+}
+
+#commentstatus {
+    padding-bottom: 2em;
+}
