@@ -3,7 +3,15 @@
         "thumbnail": "week16.png",
         "week": "12/13/26",
         "title": "lucky guess, huh?",
-        "description": "you know who ELSE is diagnosed? (we meant well. i promise)"
+        "description": "you know who ELSE is diagnosed? (we meant well. i promise)",
+
+        "featuring": [
+            "kayla",
+            "donald"
+        ],
+        "tags": [
+            "kayla"
+        ]
     },
     "jax.mp4": {
         "thumbnail": "week15.png",
