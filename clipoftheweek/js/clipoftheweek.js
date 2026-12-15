@@ -6,6 +6,8 @@ function saveseen(newdata) {
     localStorage.setItem(SEEN_KEY, JSON.stringify(newdata))
 }
 
+const CLIP_PAGE = (window.location.hostname !== "localhost") ? "clip" : "clip.html"
+
 function getdurationofvideo(filename) {
     return new Promise((resolve, reject) => {
         let video = document.createElement("video")
@@ -141,7 +143,7 @@ class VideoCard extends HTMLElement {
             }
             saveseen(seen)
 
-            window.location.href = `clip?clip=${this.goesto}`
+            window.location.href = `${CLIP_PAGE}?clip=${this.goesto}`
         })
     }
 }
@@ -197,6 +199,6 @@ if(coty) {
         }
         saveseen(seen)
 
-        window.location.href = `clip?clip=${coty.getAttribute("goesto")}`
+        window.location.href = `${CLIP_PAGE}?clip=${coty.getAttribute("goesto")}`
     })
 }
