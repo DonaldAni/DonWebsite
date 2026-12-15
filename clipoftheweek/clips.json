@@ -23,13 +23,23 @@
         "thumbnail": "week14.png",
         "week": "10/28/26",
         "title": "Mark?",
-        "description": "4LD is very very fun i must say, but hey mark."
+        "description": "4LD is very very fun i must say, but hey mark.",
+
+        "featuring":[
+            "donald"
+        ]
     },
     "ubgrage.mp4": {
         "thumbnail": "week13.png",
         "week": "10/3/26",
         "title": "UBG Rage",
-        "description": "Dude he was talking so much trash at first, gg tho lil jit!"
+        "description": "Dude he was talking so much trash at first, gg tho lil jit!",
+
+        "featuring":
+        [
+            "donald",
+            "astra"
+        ]
     },
     "kings.mp4": {
         "thumbnail": "week12.png",
@@ -64,7 +74,7 @@
         "featuring": [
             "donald",
             "kayla",
-            "whoever else"
+            "callaway"
         ]
     },
     "callaway.mp4": {
@@ -77,7 +87,13 @@
         "thumbnail": "week8.png",
         "week": "8/19/26",
         "title": "Why Dont i Draw Shoes?",
-        "description": "Sorry Milo, but Donnie cant do it."
+        "description": "Sorry Milo, but Donnie cant do it.",
+
+        "featuring": [
+            "donald",
+            "astra",
+            "milo"
+        ]
     },
     "sabotage hexose.mp4": {
         "thumbnail": "week7.png",
@@ -140,7 +156,8 @@
         "description": "No really i have no idea how i didnt realize it was a mine, it was red and glowing and everything",
 
         "featuring": [
-            "donald"
+            "donald",
+            "astra"
         ]
     },
     "homer.mp4": {
