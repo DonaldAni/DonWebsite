@@ -98,7 +98,7 @@ async function lookforclipdata(data) {
 
 // load clip from json
 async function load() {
-    let clipres = await fetch("clips.json")
+    let clipres = await fetch("clips.json?v=0")
     let clipdata = await clipres.json()
 
     try {
@@ -106,7 +106,7 @@ async function load() {
     } catch(e) {
         console.warn(`failed to get clip: ${e}\ntrying coty list`)
 
-        let cotyres = await fetch("clipsoftheyears.json")
+        let cotyres = await fetch("clipsoftheyears.json?v=0")
         let cotydata = await cotyres.json()
 
         try {
