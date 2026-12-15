@@ -77,7 +77,7 @@ async function lookforclipdata(data) {
     if(gottenclip.tags) {
         processtags(gottenclip.tags)
     }
-    if(gottenclip.featuring && false) {
+    if(gottenclip.featuring) {
         for(const person of gottenclip.featuring) {
             let pfpsrc = `pfps/${person}.png`
 
