@@ -117,7 +117,7 @@ async function loadcomments() {
     let params = new URLSearchParams(rawparams)
 
     let clip = params.get("clip")
-    
+
     if(!clip) {
         return
     }
@@ -141,6 +141,7 @@ async function loadcomments() {
     }
 
     COMMENT_LIST.style.display = "unset"
+    console.log(COMMENT_LIST.style.display)
 
     if(data.length <= 0) {
         COMMENTS_STATUS.innerText = "no comments yet. why not leave one?"
