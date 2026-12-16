@@ -24,7 +24,11 @@ const COMMENTS_STATUS = document.getElementById("commentstatus")
 
 const specials = {
     "ms_kaylaa": "#ff5b9f",
-    "donaldani": "#ff7700"
+    "donaldani": "#ff7700",
+
+    // other people featured in clips
+    "kinglikiliki": "#793a80",
+    "hexose": "#dc4eff"
 }
 
 function makecomment(name, content, time) {
