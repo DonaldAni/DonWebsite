@@ -74,13 +74,12 @@ function makecomment(name, content, time) {
 // BECAUSE IT REMEMBERS THE VARIABLE FROM THE OTHER SCRIPT
 // NIGHTMARE LANGUAGE
 
-// get clip from url
-let rawparams = window.location.search
-let params = new URLSearchParams(rawparams)
-
-let clip = params.get("clip")
-
 POST_BUTTON.addEventListener("click", () => {
+    // get clip from url
+    let rawparams = window.location.search
+    let params = new URLSearchParams(rawparams)
+
+    let clip = params.get("clip")
     if(!clip) {
         return
     }
@@ -113,6 +112,12 @@ POST_BUTTON.addEventListener("click", () => {
 })
 
 async function loadcomments() {
+    // get clip from url
+    let rawparams = window.location.search
+    let params = new URLSearchParams(rawparams)
+
+    let clip = params.get("clip")
+    
     if(!clip) {
         return
     }
