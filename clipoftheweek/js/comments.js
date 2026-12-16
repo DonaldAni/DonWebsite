@@ -150,6 +150,8 @@ async function loadcomments() {
     COMMENTS_STATUS.remove()
 }
 
+COMMENT_LIST.style.display = "none"
+
 NAME_INPUT.disabled = true
 COMMENT_INPUT.disabled = true
 POST_BUTTON.disabled = true
