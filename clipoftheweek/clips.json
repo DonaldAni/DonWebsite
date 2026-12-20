@@ -1,4 +1,19 @@
 {
+    "runaway.mp4": {
+        "thumbnail": "week17.png",
+        "week": "12/20/26",
+        "title": "runaway",
+        "description": "when i tell you, it was that scary.",
+
+        "featuring": [
+            "kayla",
+            "donald",
+            "hexose",
+            "ukube"
+        ],
+        "tags": [
+        ]
+    },
     "diagnosed.mp4": {
         "thumbnail": "week16.png",
         "week": "12/13/26",
