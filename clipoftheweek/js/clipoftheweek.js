@@ -61,6 +61,8 @@ class VideoCard extends HTMLElement {
         this.title = this.getAttribute("title")
         this.goesto = this.getAttribute("goesto")
         this.latest = seenlist.includes(this.goesto)
+        
+        this.assignedduration = !(!this.getAttribute("duration"))
 
         let seen = false
         for(const vid of loadseen()) {
@@ -115,7 +117,11 @@ class VideoCard extends HTMLElement {
 
                 let duration = document.createElement("p")
                     duration.className = "duration"
-                    duration.innerText = formatvideoduration(await getdurationofvideo(this.goesto))
+                    if(!this.assignedduration) {
+                        duration.innerText = formatvideoduration(await getdurationofvideo(this.goesto))
+                    } else {
+                        duration.innerText = this.getAttribute("duration")
+                    }
                 
                     if(this.latest) {
                         duration.style.color = "yellow"
