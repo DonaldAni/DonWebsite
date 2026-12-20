@@ -7,11 +7,11 @@ erraudio = document.createElement("audio")
 erraudio.src = "sound/no.mp3"
 
 var soundup = document.createElement("audio")
-soundup.src = "sound/secret/up.wav"
+soundup.src = "sound/secret/up.ogg"
 secretpanel.appendChild(soundup)
 
 var sounddown = document.createElement("audio")
-sounddown.src = "sound/secret/down.wav"
+sounddown.src = "sound/secret/down.ogg"
 secretpanel.appendChild(sounddown)
 
 secretpanel.addEventListener("mouseenter", () => {

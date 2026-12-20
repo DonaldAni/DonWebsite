@@ -113,7 +113,7 @@ let canpick = [
 ]
 
 var hoversound = document.createElement("audio")
-hoversound.src = "/shared/sound/hover.wav"
+hoversound.src = "/shared/sound/hover.ogg"
 hoversound.volume = 0.4
 document.body.appendChild(hoversound)
 class TopbarItem extends HTMLElement {
