@@ -120,7 +120,7 @@ class VideoCard extends HTMLElement {
                     if(!this.assignedduration) {
                         duration.innerText = formatvideoduration(await getdurationofvideo(this.goesto))
                     } else {
-                        duration.innerText = this.getAttribute("duration")
+                        duration.innerText = formatvideoduration(this.getAttribute("duration"))
                     }
                 
                     if(this.latest) {
