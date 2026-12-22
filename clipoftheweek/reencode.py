@@ -8,12 +8,16 @@ def reencode(src, output):
             .input(src)
             .output(
                 output,
+                preset="veryslow",
                 vcodec="libx264",
                 acodec="aac",
                 pix_fmt="yuv420p",
-                crf=23,
-                audio_bitrate="128k",
-                movflags="+faststart"
+                crf=24,
+                audio_bitrate="96k",
+                movflags="+faststart",
+
+                # experimental
+                vf="scale=-2:720"
             )
             .overwrite_output()
             .run()
