@@ -6,6 +6,8 @@ function loadseen() {
             array[i] = array[i].replace(".mp4", "")
         }
     }
+
+    return array
 }
 function saveseen(newdata) {
     localStorage.setItem(SEEN_KEY, JSON.stringify(newdata))
