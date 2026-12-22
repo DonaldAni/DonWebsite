@@ -12,7 +12,7 @@ def reencode(src, output):
                 vcodec="libx264",
                 acodec="aac",
                 pix_fmt="yuv420p",
-                crf=24,
+                crf=26,
                 audio_bitrate="96k",
                 movflags="+faststart",
 
