@@ -1,6 +1,11 @@
 const SEEN_KEY = "seen"
 function loadseen() {
-    return JSON.parse(localStorage.getItem(SEEN_KEY))
+    let array = JSON.parse(localStorage.getItem(SEEN_KEY))
+    for(let i = 0; i < array.length; i++) {
+        if(array[i].endsWith(".mp4")) {
+            array[i] = array[i].replace(".mp4", "")
+        }
+    }
 }
 function saveseen(newdata) {
     localStorage.setItem(SEEN_KEY, JSON.stringify(newdata))
