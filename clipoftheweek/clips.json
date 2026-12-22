@@ -1,5 +1,5 @@
 {
-    "runaway.mp4": {
+    "runaway": {
         "thumbnail": "week17.png",
         "week": "12/20/26",
         "title": "runaway",
@@ -14,7 +14,7 @@
         "tags": [
         ]
     },
-    "diagnosed.mp4": {
+    "diagnosed": {
         "thumbnail": "week16.png",
         "week": "12/13/26",
         "title": "lucky guess, huh?",
@@ -28,7 +28,7 @@
             "kayla"
         ]
     },
-    "jax.mp4": {
+    "jax": {
         "thumbnail": "week15.png",
         "week": "11/27/26",
         "title": "broke boy",
@@ -39,7 +39,7 @@
             "milo"
         ]
     },
-    "mark.mp4": {
+    "mark": {
         "thumbnail": "week14.png",
         "week": "10/28/26",
         "title": "Mark?",
@@ -49,7 +49,7 @@
             "donald"
         ]
     },
-    "ubgrage.mp4": {
+    "ubgrage": {
         "thumbnail": "week13.png",
         "week": "10/3/26",
         "title": "UBG Rage",
@@ -61,7 +61,7 @@
             "astra"
         ]
     },
-    "kings.mp4": {
+    "kings": {
         "thumbnail": "week12.png",
         "week": "9/27/26",
         "title": "I AM THE KING.",
@@ -74,7 +74,7 @@
             "paint"
         ]
     },
-    "sniper.mp4": {
+    "sniper": {
         "thumbnail": "week11.png",
         "week": "9/20/26",
         "title": "THE SAW",
@@ -85,7 +85,7 @@
             "kayla"
         ]
     },
-    "explosion.mp4": {
+    "explosion": {
         "thumbnail": "week10.png",
         "week": "9/13/26",
         "title": "If You Laugh You Get Black Flashed",
@@ -97,7 +97,7 @@
             "callaway"
         ]
     },
-    "callaway.mp4": {
+    "callaway": {
         "thumbnail": "week9.png",
         "week": "9/7/26",
         "title": "Callaways Secret Love",
@@ -108,7 +108,7 @@
             "oliver"
         ]
     },
-    "earthbound.mp4": {
+    "earthbound": {
         "thumbnail": "week8.png",
         "week": "8/19/26",
         "title": "Why Dont i Draw Shoes?",
@@ -120,7 +120,7 @@
             "milo"
         ]
     },
-    "sabotage hexose.mp4": {
+    "sabotage hexose": {
         "thumbnail": "week7.png",
         "week": "8/9/26",
         "title": "brain aneurysm",
@@ -135,7 +135,7 @@
             "kayla"
         ]
     },
-    "it was a scary robot.mp4": {
+    "it was a scary robot": {
         "thumbnail": "week6.png",
         "week": "7/19/26",
         "title": "in my defense it was a scary robot",
@@ -147,7 +147,7 @@
             "paint"
         ]
     },
-    "surprise.mp4": {
+    "surprise": {
         "thumbnail": "week5.png",
         "week": "7/12/26",
         "title": "surprise!",
@@ -163,7 +163,7 @@
             "kayla"
         ]
     },
-    "paint wait.mp4": {
+    "paint wait": {
         "thumbnail": "week4.png",
         "week": "6/29/26",
         "title": "paint wai",
@@ -174,7 +174,7 @@
             "paint"
         ]
     },
-    "no excuses.mp4": {
+    "no excuses": {
         "thumbnail": "week3.png",
         "week": "6/21/26",
         "title": "I have no excuses",
@@ -185,7 +185,7 @@
             "astra"
         ]
     },
-    "homer.mp4": {
+    "homer": {
         "thumbnail": "week2.png",
         "week": "6/15/26",
         "title": "Homer.. is That You?",
@@ -196,7 +196,7 @@
             "homer"
         ]
     },
-    "teleporter.mp4": {
+    "teleporter": {
         "thumbnail": "week1.png",
         "week": "5/24/26",
         "title": "Put Teleporter Here",

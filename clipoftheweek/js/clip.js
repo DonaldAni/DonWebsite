@@ -55,7 +55,7 @@ async function lookforclipdata(data) {
         throw new Error("could not find clip")
     }
 
-    CLIP_SOURCE.src = `videos/${clip}`
+    CLIP_SOURCE.src = `videos/original/${clip}.mp4`
     CLIP.load()
 
     document.getElementById("comments").style.display = "unset"
