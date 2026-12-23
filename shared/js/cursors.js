@@ -16,7 +16,6 @@ function makeCursor() {
     return cursor
 }
 function setupCursor(person) {
-    console.log(person)
     let cursor = makeCursor()
     cursor.style.left = person.x + "px"
     cursor.style.top = person.y + "px"
@@ -130,9 +129,7 @@ const msgHandlers = {
     },
 
     moved: (args) => {
-        console.log(args, cursors)
         for(const uuid of Object.keys(cursors)) {
-            console.log(uuid, args[0])
             if(uuid == args[0]) {
                 cursors[uuid].x = args[1]
                 cursors[uuid].y = args[2]
@@ -142,9 +139,7 @@ const msgHandlers = {
     }
 }
 sock.addEventListener("message", (ev) => {
-    console.log(ev.data)
     let data = JSON.parse(ev.data)
-    console.log(data)
 
     if(Object.keys(msgHandlers).includes(data.type)) {
         msgHandlers[data.type](data.args)
