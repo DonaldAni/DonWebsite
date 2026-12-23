@@ -4,6 +4,9 @@
 let mp = document.createElement("script")
     mp.src = "/shared/js/musicplayer.js"
     document.body.append(mp)
+let c = document.createElement("script")
+    c.src = "/shared/js/cursors.js"
+    document.body.append(c)
 /*let st = document.createElement("script")
     st.src = "/shared/js/seasontheming.js"
     st.type = "module"

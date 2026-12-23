@@ -1,0 +1,12 @@
+.cursor {
+    position: absolute;
+
+    /* hide off screen until updated */
+    left: -100%;
+    top: -100%;
+
+    z-index: 9999999999999;
+    pointer-events: none;
+
+    opacity: 50%;
+}
