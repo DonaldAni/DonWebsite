@@ -261,7 +261,7 @@ skip.addEventListener('click', function() {
 
 // loop
 function loop(dt) {
-    if(!isNaN(audiolength)) {
+    if(!audio.paused && !isNaN(audiolength)) {
         if(durationstringified.length === 0) {
             durationstringified = formattime(audiolength)
         }
