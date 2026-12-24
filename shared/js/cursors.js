@@ -150,8 +150,14 @@ let x = 0
 let y = 0
 let scroll = 0
 
+const MOVE_SEND_THRESHOLD = 5
+
 function sendPosition() {
     if(!sockConnected) {
+        return
+    }
+
+    if(Object.keys(cursors).length == 0) {
         return
     }
     
@@ -165,6 +171,11 @@ function sendPosition() {
     )
 }
 window.addEventListener("mousemove", function(ev) {
+    let distance = Math.sqrt(Math.pow(ev.x - x, 2) + Math.pow(ev.y - y, 2))
+    if(distance < MOVE_SEND_THRESHOLD) {
+        return
+    }
+
     x = ev.x
     y = ev.y
 
