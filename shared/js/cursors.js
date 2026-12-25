@@ -69,7 +69,16 @@ function animate(now) {
 }
 animLoop = requestAnimationFrame(animate)
 
-const sock = new WebSocket("wss://api.donaldani.org/cursors/connect")
+let sock
+
+// https://www.reddit.com/r/neocities/s/TdAxD5AYfx
+let isMobile = function(){
+  return (window.matchMedia("(any-hover:none)").matches) 
+}
+
+if(isMobile()) {
+    sock = new WebSocket("wss://api.donaldani.org/cursors/connect")
+}
 let sockConnected = false
 
 console.log(window.location.pathname)
