@@ -78,82 +78,81 @@ let isMobile = function(){
 
 if(isMobile()) {
     sock = new WebSocket("wss://api.donaldani.org/cursors/connect")
+    sock.addEventListener('open', () => {
+        console.log("socket connection successful")
+        sockConnected = true
+
+        let path = window.location.pathname
+        if(!path.endsWith("index.html")) {
+            if(path.endsWith("/")) {
+                path += "index.html"
+            } else {
+                path += "/index.html"
+            }
+        }
+
+        sock.send(
+            JSON.stringify({
+                type: "hello",
+                args: [
+                    path
+                ]
+            })
+        )
+    })
+
+    const msgHandlers = {
+        roomState: (args) => {
+            if(args.length == 0) {
+                console.log("only one here")
+                return
+            }
+
+            for(const person of args) {
+                setupCursor(person)
+            }
+        },
+        cursorJoin: (args) => {
+            let uuid = args[0]
+
+            setupCursor({
+                uuid: uuid,
+
+                x: -1000,
+                y: -1000
+            })
+        },
+        cursorLeave: (args) => {
+            for(const uuid of Object.keys(cursors)) {
+                if(uuid == args[0]) {
+                    cursors[uuid].element.remove()
+                    delete cursors[uuid]
+                    break
+                }
+            }
+        },
+
+        moved: (args) => {
+            for(const uuid of Object.keys(cursors)) {
+                if(uuid == args[0]) {
+                    cursors[uuid].x = args[1]
+                    cursors[uuid].y = args[2]
+                }else {
+                }
+            }
+        }
+    }
+    sock.addEventListener("message", (ev) => {
+        let data = JSON.parse(ev.data)
+
+        if(Object.keys(msgHandlers).includes(data.type)) {
+            msgHandlers[data.type](data.args)
+        }
+    })
 }
 let sockConnected = false
 
 console.log(window.location.pathname)
-
-sock.addEventListener('open', () => {
-    console.log("socket connection successful")
-    sockConnected = true
-
-    let path = window.location.pathname
-    if(!path.endsWith("index.html")) {
-        if(path.endsWith("/")) {
-            path += "index.html"
-        } else {
-            path += "/index.html"
-        }
-    }
-
-    sock.send(
-        JSON.stringify({
-            type: "hello",
-            args: [
-                path
-            ]
-        })
-    )
-})
-
-const msgHandlers = {
-    roomState: (args) => {
-        if(args.length == 0) {
-            console.log("only one here")
-            return
-        }
-
-        for(const person of args) {
-            setupCursor(person)
-        }
-    },
-    cursorJoin: (args) => {
-        let uuid = args[0]
-
-        setupCursor({
-            uuid: uuid,
-
-            x: -1000,
-            y: -1000
-        })
-    },
-    cursorLeave: (args) => {
-        for(const uuid of Object.keys(cursors)) {
-            if(uuid == args[0]) {
-                cursors[uuid].element.remove()
-                delete cursors[uuid]
-                break
-            }
-        }
-    },
-
-    moved: (args) => {
-        for(const uuid of Object.keys(cursors)) {
-            if(uuid == args[0]) {
-                cursors[uuid].x = args[1]
-                cursors[uuid].y = args[2]
-            }else {
-            }
-        }
-    }
-}
-sock.addEventListener("message", (ev) => {
-    let data = JSON.parse(ev.data)
-
-    if(Object.keys(msgHandlers).includes(data.type)) {
-        msgHandlers[data.type](data.args)
-    }
-})
 
 let x = 0
 let y = 0
